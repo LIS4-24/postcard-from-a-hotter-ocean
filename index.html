@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An illustrated, interactive field notebook about coral bleaching on Australia’s Great Barrier Reef.">
+<title>Postcard from a Hotter Ocean</title>
+<style>
+* { box-sizing: border-box; }
+:root { --paper:#f7ecd4; --ink:#2c467c; --quiet:#425677; --line:#7b87a1; --pale:#dfd5bf; }
+html,body { margin:0; background:#e5d9c2; }
+body { font: 24px/1.36 Georgia, serif; color:var(--ink); }
+.page { position:relative; width:1440px; height:900px; padding:58px 83px 73px; overflow:hidden;
+  background: radial-gradient(ellipse at 46% 41%,#fff7e6 20%,#f7ecd6 72%,#e9d6b6 100%);
+  box-shadow:inset 0 0 15px #8f664836; isolation:isolate; }
+.page::before { content:""; position:absolute; inset:17px; border:1px solid #8f77567d; border-radius:19px 21px 22px 16px; pointer-events:none; z-index:3; }
+.texture { position:absolute; inset:0; width:100%; height:100%; opacity:.18; z-index:3; pointer-events:none; mix-blend-mode:multiply; }
+h1,h2 { margin:0; font:italic 64px/1.08 "Snell Roundhand","Apple Chancery",cursive; font-weight:700; color:#25417a; }
+h1 { font-size:84px; text-align:center; }
+p { margin:0 0 15px; }
+.ruling { position:relative; height:17px; margin:13px 0 24px; color:var(--ink); opacity:.67; }
+.ruling::before { content:""; position:absolute; left:0; right:0; top:7px; border-top:1px solid currentColor; transform:rotate(-.18deg); }
+.ruling::after { content:""; position:absolute; left:0; right:0; top:1px; height:13px; background:repeating-linear-gradient(90deg,transparent 0 8px,currentColor 8px 9px,transparent 9px 16px); clip-path:polygon(0 0,5% 0,5% 100%,0 100%,0 0,95% 0,100% 0,100% 100%,95% 100%,95% 0); }
+.bottom { position:absolute; left:83px; right:83px; bottom:30px; margin:0; }
+.footer { position:absolute; right:94px; bottom:47px; font:italic 21px Georgia,serif; }
+.art { position:relative; overflow:hidden; }
+.art canvas { display:block; width:100%; height:100%; }
+.note { font:italic 28px/1.36 "Apple Chancery",Georgia,serif; color:#355188; }
+.label { font:600 15px/1.3 Georgia,serif; text-transform:uppercase; letter-spacing:.16em; color:#536688; }
+.caption { font-size:24px; color:var(--quiet); }
+.button,.choice { display:inline-flex; justify-content:center; align-items:center; border:1.4px solid var(--ink); border-radius:2px 5px 3px 4px; padding:12px 26px; background:#f9eed9; color:var(--ink); box-shadow:2px 2px 0 #5670a079; }
+.button { min-height:53px; font:italic 24px "Apple Chancery",Georgia,serif; }
+.choices { display:flex; flex-wrap:wrap; gap:14px; }
+.choices .choice { font-size:21px; min-width:91px; min-height:47px; padding:8px 17px; }
+.footer .ruling { margin:0; }
+.cover .ruling { margin-bottom:0; }
+.cover-art { position:absolute; left:162px; right:162px; top:202px; height:515px; }
+.cover-action { position:absolute; bottom:107px; left:0; right:0; text-align:center; }
+.story { display:grid; grid-template-columns: 920px 315px; gap:37px; }
+.story .art { height:525px; margin-top:20px; }
+.story-text { padding-top:119px; }
+.story-text .note { font-size:32px; line-height:1.29; }
+.story-text p { margin-bottom:22px; }
+.before { font-family:"Chalkboard SE","Chalkboard","Comic Sans MS",cursive; }
+.before h2,.before .note,.before .field-note h3 { font-family:"Bradley Hand","Chalkboard SE","Comic Sans MS",cursive; font-style:normal; font-weight:700; }
+.before h2 { font-size:62px; }
+.before .story-text { padding-top:9px; }
+.before .story-text .note { margin-bottom:12px; }
+.before .explorer { overflow:visible; touch-action:pan-y; cursor:crosshair; }
+.field-lens { position:absolute; left:0; top:0; width:166px; height:166px; border-radius:50%; pointer-events:none; visibility:hidden; z-index:2;
+  border:5px solid #a37c49; box-shadow:0 0 0 1px #493b2b,0 0 0 3px #b28c54,4px 7px 12px #44352069,inset 0 0 0 2px #faf0d9; }
+.field-lens.active { visibility:visible; }
+.field-lens canvas,.field-lens .glint { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; }
+.field-lens .glint { border:2px solid #e9d19d; box-shadow:inset 1px 2px 9px #fef8dc66; background:linear-gradient(142deg,#fff9da36,transparent 37%); }
+.field-lens::before { content:""; position:absolute; z-index:-1; width:72px; height:16px; top:129px; left:137px; border:1px solid #4f453b; border-radius:0 8px 8px 0;
+  background:linear-gradient(#b38e60 12%,#896342 34%,#644635 64%,#90674a 91%); transform:rotate(39deg); transform-origin:4px 50%; box-shadow:2px 4px 7px #34291e45; }
+.specimen-list { list-style:none; margin:11px 0 14px; padding:0; }
+.specimen-list button { position:relative; display:block; width:100%; min-height:32px; text-align:left; font:inherit; font-size:19px; line-height:1.2; color:var(--ink); background:none; border:0; border-radius:4px 10px 6px 4px; padding:4px 8px 4px 23px; cursor:pointer; }
+.specimen-list button::before { content:""; position:absolute; left:7px; top:50%; transform:translateY(-50%) rotate(-14deg); width:6px; height:6px; border:1px solid var(--ink); border-radius:46% 53% 49% 53%; }
+.specimen-list button:hover,.specimen-list button[aria-pressed="true"] { background:#ebdcb7; }
+.specimen-list button[aria-pressed="true"]::before { background:var(--ink); }
+.specimen-list button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.field-note { border-top:1px solid #8696ae; padding-top:12px; }
+.field-note canvas { display:block; width:146px; height:93px; float:right; margin:0 -4px 4px 6px; }
+.field-note h3 { margin:0 0 2px; font-size:30px; line-height:1.04; }
+.field-note .latin { font-size:15px; font-style:italic; line-height:1.22; color:#4a5a78; }
+.field-note p { font-size:17px; margin-bottom:3px; }
+.field-note .details { clear:both; }
+.before .hover-tip { color:var(--quiet); font-size:18px; margin-bottom:0; }
+.story-text .fish-remain { font-size:18px; margin-top:27px; color:var(--quiet); }
+.small-inset { width:129px; height:129px; position:absolute; right:36px; bottom:34px; border:1.5px solid var(--ink); border-radius:50%; overflow:hidden; }
+.small-inset canvas { height:100%; }
+.location-grid { display:grid; grid-template-columns: 780px 1fr; align-items:center; gap:75px; }
+.map-frame { width:780px; height:565px; }
+.location-note { max-width:360px; }
+.map-pin { position:absolute; left:71%; top:54%; background:#f9efd9; border:1px solid var(--ink); padding:8px 14px; transform:rotate(-2deg); font-size:17px; }
+.date-stamp { display:inline-block; border-bottom:1px solid #7085a1; padding:0 0 10px; margin-bottom:24px; }
+.magnifier-grid { display:grid; grid-template-columns: 474px 1fr; align-items:center; gap:65px; }
+.magnifier-grid .art { height:488px; }
+.lens { position:absolute; right:22px; bottom:45px; width:100px; aspect-ratio:1; border:2px solid var(--ink); background:#f8eedbd9; border-radius:50%; display:grid; place-items:center; font:40px Georgia,serif; }
+.compare-title { margin-bottom:16px; }
+.micro { display:grid; grid-template-columns:repeat(2,1fr); gap:25px; margin:0 0 27px; }
+.micro figure { margin:0; text-align:center; }
+.micro canvas { width:100%; height:200px; display:block; }
+.micro figcaption { font:italic 28px "Apple Chancery",Georgia,serif; }
+.magnifier-grid .choices { margin-top:12px; gap:11px; }
+.magnifier-grid .choices .choice { font-size:19px; }
+.action-question { margin-top:8px; margin-bottom:35px; }
+.action-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:29px; }
+.action-card { min-height:399px; padding:20px 22px 16px; border:1px solid #637ba3; border-radius:2px 5px 2px 5px; background:#fff7e337; text-align:center; }
+.action-card canvas { display:block; width:100%; height:230px; margin-bottom:18px; }
+.action-card .note { margin:6px 0 17px; font-size:26px; }
+.action-card .choice { font-size:18px; padding:6px 17px; }
+.postcard { position:relative; margin:65px 31px 0; height:507px; border:1px solid #526994; padding:98px 76px; border-radius:2px 6px 3px 4px; background:#fffae740; }
+.postcard::after { content:""; position:absolute; left:58%; top:59px; bottom:63px; border-left:1px solid #7f8aa1; transform:rotate(.5deg); }
+.postcard .note { width:55%; font-size:49px; line-height:1.19; }
+.stamp { position:absolute; width:175px; height:134px; top:38px; right:44px; padding:8px; border:2px dotted #54709a; }
+.stamp canvas { width:100%; height:100%; display:block; }
+.address { position:absolute; left:64%; right:55px; bottom:70px; }
+.address i { display:block; margin-top:43px; border-bottom:1px solid #7185a37a; }
+.postcard-action { margin:30px 0 0 34px; }
+/* The printed-page layout becomes a flexible reading surface in the flipbook. */
+body { min-height:100vh; background:radial-gradient(ellipse at 50% 15%,#e9dfcc,#cdb99a); padding:14px; }
+body,button { font-family:"Chalkboard SE","Chalkboard","Comic Sans MS",cursive; }
+button { font-size:1rem; }
+button:enabled { cursor:pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+button:disabled { cursor:default; opacity:.45; }
+[hidden] { display:none!important; }
+h1,h2,.note,.button,.micro figcaption { font-family:"Bradley Hand","Chalkboard SE","Comic Sans MS",cursive; font-style:normal; font-weight:700; }
+h1 { font-size:clamp(3rem,6vw,5rem); }
+h2,.before h2 { font-size:clamp(2.2rem,4.6vw,3.875rem); }
+.caption { font-size:clamp(1.05rem,1.6vw,1.4rem); }
+.label { font-size:.875rem; }
+.book-shell { width:min(100%,1440px); margin:auto; position:relative; border-radius:19px; box-shadow:0 9px 32px #654b3052,0 0 0 1px #977a5380; }
+.page { width:100%; height:auto; min-height:clamp(660px,64vw,900px); padding:clamp(36px,4.2vw,65px) clamp(27px,5.75vw,83px) 72px; border-radius:19px; overflow:hidden; }
+.page::before { inset:14px; }
+.page:focus { outline:none; }
+.page.turn-forward { transform-origin:8% center; animation:turn-forwards 380ms ease-out; }
+.page.turn-back { transform-origin:92% center; animation:turn-backwards 380ms ease-out; }
+@keyframes turn-forwards { from { transform:perspective(1800px) rotateY(-8deg) translateX(1.5%); opacity:.65; } to {transform:none;opacity:1;} }
+@keyframes turn-backwards { from { transform:perspective(1800px) rotateY(8deg) translateX(-1.5%); opacity:.65; } to {transform:none;opacity:1;} }
+@media (prefers-reduced-motion:reduce) { .page.turn-forward,.page.turn-back { animation:none; } }
+.ruling { margin-bottom:20px; }
+.bottom { left:clamp(27px,5.75vw,83px); right:clamp(27px,5.75vw,83px); bottom:56px; margin:0; }
+.footer { display:none; }
+.book-nav { position:absolute; z-index:5; inset:auto clamp(27px,5.75vw,83px) 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:37px; }
+.book-nav button { border:1px solid #8798b1; background:#fcf0d4; color:var(--ink); border-radius:5px; padding:6px 13px; min-height:36px; }
+.book-nav button:enabled:hover,.button:enabled:hover,.choice:enabled:hover { background:#ead9ae; }
+.book-nav output { font-size:.95rem; text-align:center; }
+.button { cursor:pointer; }
+.cover,.closing { text-align:center; }
+.cover-art { position:relative; left:auto; right:auto; top:auto; margin:16px auto 10px; width:min(100%,1116px); height:clamp(295px,35vw,515px); }
+.cover-action { position:static; margin-top:9px; }
+.story { grid-template-columns:minmax(0,2.85fr) minmax(218px,1fr); gap:clamp(20px,2.6vw,37px); }
+.story .art { height:auto; aspect-ratio:920 / 525; }
+.story-text { padding-top:clamp(35px,8vw,119px); }
+.story-text .note,.before .story-text .note { font-size:clamp(1.55rem,2.35vw,2.08rem); }
+.before .hover-tip,.field-note p,.story-text .fish-remain { font-size:clamp(1rem,1.4vw,1.18rem); }
+.specimen-list button { font-size:clamp(1rem,1.4vw,1.2rem); }
+.field-note canvas { width:min(46%,146px); height:auto; aspect-ratio:330/210; }
+.field-note h3 { font-size:clamp(1.32rem,2.2vw,1.875rem); }
+.location-grid { grid-template-columns:minmax(0,2fr) minmax(215px,1fr); gap:clamp(20px,5vw,75px); }
+.map-frame { width:100%; height:auto; aspect-ratio:780/565; overflow:visible; }
+.map-pin { min-height:40px; font:inherit; font-size:1rem; color:var(--ink); cursor:pointer; white-space:nowrap; }
+.map-pin[aria-expanded=true] { background:#ecdcb7; }
+.magnifier-grid { grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(22px,4vw,65px); align-items:start; }
+.magnifier-grid .art { height:auto; aspect-ratio:474/488; }
+.lens { font-size:2.2rem; color:var(--ink); cursor:zoom-in; }
+.lens[aria-expanded=true] { background:#eeddb4; }
+.micro canvas { height:auto; aspect-ratio:320/200; }
+.micro { margin-bottom:14px; }
+.magnifier-grid .choices .choice { font-size:1rem; }
+.choice[aria-pressed=true] { background:#eaddb6; border-width:2px; }
+.feedback { min-height:44px; margin:.85rem 0 0; color:var(--quiet); font-size:clamp(1rem,1.5vw,1.2rem); }
+.feedback:empty { display:none; }
+.action-question { margin-bottom:20px; }
+.action-grid { gap:clamp(12px,2vw,29px); align-items:stretch; }
+.action-card { min-height:0; padding:clamp(10px,1.6vw,22px); }
+.action-card canvas { height:auto; aspect-ratio:360/230; }
+.action-card .note { font-size:clamp(1.15rem,1.9vw,1.625rem); }
+.action-card .choice { font-size:1rem; }
+.action-answer { text-align:left; margin:12px 0 0; font-size:1rem; color:var(--quiet); }
+.action-answer::before { display:block; content:""; margin-bottom:10px; border-top:1px solid #8798b1; }
+.postcard { text-align:left; height:auto; min-height:clamp(300px,34vw,507px); padding:clamp(30px,6.8vw,98px) clamp(22px,5vw,76px); margin:32px 10px 0; }
+.postcard .note { font-size:clamp(1.6rem,3.4vw,3.06rem); margin:0; }
+.postcard-action { margin:20px 0 15px; }
+.project-sources { text-align:left; width:min(680px,100%); margin:0 auto; font-size:.95rem; }
+.project-sources summary { cursor:pointer; }
+.project-sources ul { padding-left:1.4em; }
+.project-sources a { color:var(--ink); }
+@media (max-width:780px) {
+  body { padding:7px; }
+  .page { min-height:calc(100svh - 14px); padding:27px 24px 75px; }
+  .page::before { inset:8px; }
+  .story,.location-grid,.magnifier-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .story-text,.before .story-text { padding-top:0; }
+  .story .art { margin-top:0; }
+  .before .explorer { overflow:hidden; }
+  .location-grid .map-frame { max-height:360px; }
+  .magnifier-grid .art { max-height:320px; }
+  .field-lens { width:112px; height:112px; }
+  .field-lens::before { top:87px; left:88px; width:42px; height:11px; }
+  .field-note canvas { float:right; }
+  .action-grid { grid-template-columns:minmax(0,1fr); }
+  .action-card { display:grid; grid-template-columns:minmax(70px,27%) minmax(0,1fr); text-align:left; align-items:center; gap:2px 12px; }
+  .action-card canvas { grid-row:span 2; margin:0; }
+  .action-card .note { margin:0; }
+  .action-card .choice { justify-self:start; }
+  .action-answer { grid-column:1/-1; }
+  .postcard::after { top:28px; bottom:24px; }
+  .stamp { width:27%; height:auto; aspect-ratio:175/134; top:23px; right:14px; }
+  .address { right:19px; bottom:28px; }
+}
+</style>
+<div class="book-shell">
+  <main id="book" aria-label="Postcard from a Hotter Ocean"></main>
+  <nav class="book-nav" aria-label="Flipbook pages">
+    <button type="button" data-nav="previous">Previous</button>
+    <output id="page-progress" aria-live="polite"></output>
+    <button type="button" data-nav="next">Next page</button>
+  </nav>
+</div>
+<script>
+const quiz = (key,options) =>
+  '<div class="choices" data-quiz="'+key+'">'+options.map(([value,label])=>
+    '<button class="choice" type="button" data-choice="'+value+'" aria-pressed="false">'+label+'</button>'
+  ).join('')+'</div><p class="feedback" aria-live="polite"></p>';
+const art = (name,extra='') => '<div class="art '+extra+'"><canvas data-art="'+name+
+  '" role="img" aria-label="'+(name.startsWith('bleached')?'Reef with some corals turned pale or white':'Reef with colorful branching, table and boulder coral')+'"></canvas></div>';
+const rule = '<div class="ruling" aria-hidden="true"></div>';
+const reefNotes = {
+  coral:{ label:'Branching coral', latin:'Coral tissue', detail:'The golden dots in the close-up represent algae living inside the coral’s tissue. They use sunlight to make sugars that help feed the coral.', x:.23,y:.65 },
+  tang:{ label:'Blue tang', latin:'Paracanthurus hepatus', detail:'Look for a blue body, a dark curved marking, and a bright yellow tail. This reef fish feeds on tiny drifting animals called zooplankton.', x:.53,y:.37 },
+  butterfly:{ label:'Copperband butterflyfish', latin:'Chelmon rostratus', detail:'This fish is also called the beaked coralfish. Its long snout, copper-orange bands, and dark eyespot near the back make it easy to pick out.', x:.79,y:.30 },
+  chromis:{ label:'Blue-green chromis', latin:'Chromis viridis', detail:'These small blue-green fish gather in schools above branching coral. The gaps between branches provide shelter.', x:.34,y:.23 },
+};
+const reefFish = [
+  { key:'tang', x:.53,y:.37,w:.165,h:.178 },
+  { key:'butterfly', x:.79,y:.30,w:.119,h:.171 },
+  { key:'chromis', x:.34,y:.23,w:.074,h:.063 },
+  { key:'chromis', x:.26,y:.18,w:.059,h:.050 },
+  { key:'chromis', x:.41,y:.166,w:.064,h:.054 },
+];
+const protection = [
+  { art:'buoy',label:'Use a mooring buoy', detail:'A buoy lets a boat tie up without dropping an anchor on fragile coral.' },
+  { art:'runoff',label:'Reduce polluted runoff', detail:'Keeping excess sediment and nutrients out of waterways improves the water reaching the reef.' },
+  { art:'emissions',label:'Cut greenhouse gas emissions', detail:'This tackles the warming behind mass bleaching. Cutting emissions limits future ocean warming.' }
+];
+const pages = [
+  { name:'cover', title:'Postcard from a Hotter Ocean', content:
+    art('healthy','cover-art')+'<div class="cover-action"><button class="button" type="button" data-goto="2">Open the postcard</button></div>' },
+  { name:'setting', title:'Where are we?', content:
+    '<div class="location-grid"><div class="art map-frame"><canvas data-art="map" role="img" aria-label="Map of Australia showing the southern Great Barrier Reef off Queensland"></canvas>'+
+    '<button type="button" class="map-pin" data-reveal="visit-note" data-open-label="Hide date" data-close-label="Keppel Islands" aria-expanded="false" aria-controls="visit-note">Keppel Islands</button></div>'+
+    '<div class="location-note"><p class="note">Southern Great Barrier Reef</p><p class="caption" data-location-hint>Tap the pin to see when this postcard was sent.</p>'+
+    '<div id="visit-note" hidden><div class="label date-stamp">March 2024</div><p class="caption">Off Australia’s Queensland coast, the water has stayed unusually warm. Scientists are documenting coral bleaching in the Keppel Islands.</p></div></div></div>' },
+  { name:'before', title:'Before the heatwave', content:
+    '<div class="story"><div class="art explorer"><canvas data-art="healthy-close" role="img" aria-label="Colorful coral reef with a blue tang, a copperband butterflyfish, and a school of blue-green chromis"></canvas>'+
+    '<div class="field-lens" aria-hidden="true"><canvas width="320" height="320"></canvas><span class="glint"></span></div></div>'+
+    '<div class="story-text"><p class="note">Who lives on this reef?</p><p class="hover-tip">Move your lens across the reef, or tap a fish or coral to take a closer look.</p>'+
+    '<ul class="specimen-list" aria-label="Subjects to magnify">'+Object.entries(reefNotes).map(([key,item])=>'<li><button type="button" data-subject="'+key+'" aria-pressed="false">'+item.label+'</button></li>').join('')+'</ul>'+
+    '<section class="field-note" aria-label="Field note"><canvas width="330" height="210" aria-hidden="true"></canvas><h3>Field notes</h3><p class="latin"></p>'+
+    '<p class="details" aria-live="polite">Examine a fish or the branching coral to add an observation.</p></section></div></div>' },
+  { name:'during', title:'During the heatwave', content:
+    '<div class="story">'+art('bleached-close')+'<div class="story-text"><p class="note">Can this coral still be alive?</p>'+quiz('bleaching',[['yes','Yes'],['no','No']])+
+    '<p class="fish-remain">The fish are still here in this scene. Notice what changed around them.</p></div></div>' },
+  { name:'detail', title:'Look closer', content:
+    '<div class="magnifier-grid"><div class="art"><canvas data-art="bleached-close"></canvas>'+
+    '<button class="lens" type="button" data-reveal="coral-comparison" aria-expanded="false" aria-controls="coral-comparison" aria-label="Compare coral tissue"><span aria-hidden="true">+</span></button></div><section>'+
+    '<p class="note compare-title">A closer look at coral tissue</p><p class="caption" data-comparison-hint>Open the lens to compare healthy and bleached coral.</p>'+
+    '<div id="coral-comparison" hidden><div class="micro"><figure><canvas data-art="micro-healthy" role="img" aria-label="Healthy coral tissue with many algae"></canvas><figcaption>Healthy</figcaption></figure>'+
+    '<figure><canvas data-art="micro-bleached" role="img" aria-label="Bleached coral tissue with far fewer algae"></canvas><figcaption>Bleached</figcaption></figure></div><p class="caption">What did the coral lose?</p>'+
+    quiz('algae',[['skeleton','Its skeleton'],['algae','Its algae'],['water','Its ability to live underwater']])+'</div></section></div>' },
+  { name:'actions', title:'What helps the reef?', content:
+    '<p class="note action-question">Which action tackles the warming behind mass bleaching?</p><div class="action-grid">'+
+    protection.map(({art:choice,label,detail})=>'<section class="action-card"><canvas data-art="'+choice+'" aria-hidden="true"></canvas><p class="note">'+label+'</p>'+
+      '<button type="button" class="choice" data-reveal="action-'+choice+'" data-open-label="Hide" data-close-label="Reveal" data-card-label="'+label+'" aria-controls="action-'+choice+'" aria-expanded="false" aria-label="Reveal: '+label+'">Reveal</button>'+
+      '<p class="action-answer" id="action-'+choice+'" hidden>'+detail+'</p></section>').join('')+'</div>' },
+  { name:'closing', title:'The back of the postcard', content:
+    '<div class="postcard"><p class="note">I came looking for color. I left wondering what it would take for the color to come back.</p>'+
+    '<div class="stamp"><canvas data-art="healthy"></canvas></div><div class="address"><i></i><i></i><i></i></div></div>'+
+    '<div class="postcard-action"><button type="button" class="button" data-goto="1">Back to cover</button></div>'+
+    '<details class="project-sources"><summary>Project sources</summary><ul>'+
+    '<li><a href="https://www.aims.gov.au/research-topics/environmental-issues/coral-bleaching/coral-bleaching-events" target="_blank" rel="noopener noreferrer">Australian Institute of Marine Science · Coral bleaching events</a></li>'+
+    '<li><a href="https://oceanservice.noaa.gov/facts/coral_bleach.html" target="_blank" rel="noopener noreferrer">NOAA · What is coral bleaching?</a></li>'+
+    '<li><a href="https://www.gbrmpa.gov.au/learn/threats/threats-to-the-reef" target="_blank" rel="noopener noreferrer">Great Barrier Reef Authority · Threats to the reef</a></li>'+
+    '</ul></details>' },
+];
+const pageHtml = ({name,title,content},index) => '<article class="page '+name+'" hidden tabindex="-1" aria-labelledby="page-title-'+(index+1)+'"><canvas class="texture" data-art="texture" aria-hidden="true"></canvas>'+
+  '<'+(index===0?'h1':'h2')+' id="page-title-'+(index+1)+'">'+title+'</'+(index===0?'h1':'h2')+'>'+rule+content+
+  '<div class="ruling bottom" aria-hidden="true"></div></article>';
+const book = document.querySelector('#book');
+book.innerHTML=pages.map(pageHtml).join('');
+const views=[...book.querySelectorAll('.page')];
+const nav=document.querySelector('.book-nav');
+const previous=nav.querySelector('[data-nav="previous"]');
+const next=nav.querySelector('[data-nav="next"]');
+const progress=document.querySelector('#page-progress');
+let current=-1, artReady=false, scheduledPaint=0;
+const reference = new Image();
+reference.src='field-reference.png';
+const fishSprites = new Image();
+fishSprites.src='fish-sheet.png';
+const spriteBounds={tang:[39,153,664,411],butterfly:[745,78,689,570],chromis:[1480,204,672,337]};
+function drawFish(ctx,key,x,y,w,h) {
+  const [sx,sy,sw,sh]=spriteBounds[key];
+  ctx.drawImage(fishSprites,sx,sy,sw,sh,x,y,w,h);
+}
+function paintFauna(ctx,w,h) {
+  ctx.save();
+  ctx.globalAlpha=.91;
+  for(const fish of reefFish)drawFish(ctx,fish.key,(fish.x-fish.w/2)*w,(fish.y-fish.h/2)*h,fish.w*w,fish.h*h);
+  ctx.restore();
+}
+function inspectReef(page) {
+  const explorer=page.querySelector('.explorer');
+  const painting=explorer.querySelector('[data-art]');
+  const lens=explorer.querySelector('.field-lens');
+  const lensCanvas=lens.querySelector('canvas');
+  const glass=lensCanvas.getContext('2d');
+  const note=page.querySelector('.field-note');
+  const specimen=note.querySelector('canvas');
+  const specimenCtx=specimen.getContext('2d');
+  const controls=[...page.querySelectorAll('[data-subject]')];
+  let active='', pinned=false;
+  function identify(x,y) {
+    const fish=reefFish.find(f=>Math.abs(x-f.x)<(f.w+.045)/2&&Math.abs(y-f.y)<(f.h+.045)/2);
+    if(fish)return fish.key;
+    return x<.42&&x>.02&&y>.30&&y<.98?'coral':'';
+  }
+  function showNote(key) {
+    if(!key||active===key)return;
+    active=key;
+    const detail=reefNotes[key];
+    note.querySelector('h3').textContent=detail.label;
+    note.querySelector('.latin').textContent=detail.latin;
+    note.querySelector('.details').textContent=detail.detail;
+    controls.forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.subject===key)));
+    specimenCtx.clearRect(0,0,specimen.width,specimen.height);
+    if(key==='coral')micro(specimenCtx,specimen.width,specimen.height,true);
+    else {
+      const [, , sw, sh]=spriteBounds[key];
+      const ratio=Math.min(292/sw,181/sh), width=sw*ratio,height=sh*ratio;
+      drawFish(specimenCtx,key,(specimen.width-width)/2,(specimen.height-height)/2,width,height);
+    }
+  }
+  function showLens(x,y,key) {
+    const w=painting.width,h=painting.height;
+    const s=lensCanvas.width, zoom=2.05, factor=s/(lens.offsetWidth/zoom);
+    glass.fillStyle='#f9efd9';glass.fillRect(0,0,s,s);
+    glass.drawImage(painting,s/2-x*w*factor,s/2-y*h*factor,w*factor,h*factor);
+    lens.style.transform='translate('+x*w+'px,'+y*h+'px) translate(-50%,-50%)';
+    lens.classList.add('active');
+    showNote(key||identify(x,y));
+  }
+  function follow(event) {
+    const bounds=explorer.getBoundingClientRect();
+    const x=(event.clientX-bounds.left)/bounds.width,y=(event.clientY-bounds.top)/bounds.height;
+    if(x>=0&&x<=1&&y>=0&&y<=1)showLens(x,y);
+  }
+  explorer.addEventListener('pointermove',event=>{if(event.pointerType!=='touch'){pinned=false;follow(event);} });
+  explorer.addEventListener('pointerup',event=>{if(event.pointerType==='touch'){pinned=true;follow(event);} });
+  explorer.addEventListener('pointerleave',()=>{if(!pinned)lens.classList.remove('active');});
+  for(const control of controls)control.addEventListener('click',()=>{
+    const key=control.dataset.subject;
+    pinned=true;showLens(reefNotes[key].x,reefNotes[key].y,key);
+  });
+  page.addEventListener('keydown',event=>{if(event.key==='Escape'){pinned=false;lens.classList.remove('active');}});
+}
+const ink='#355489', navy='#314a6e', sea='#7ab4bf', paleSea='#cae1d8', sand='#d7b57c', coral='#b85d45', moss='#82926a';
+function seeded(seed) {
+  return () => { seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+}
+function line(ctx,points,color=ink,width=2) {
+  ctx.beginPath();
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+}
+function circle(ctx,x,y,r,fill,stroke) {
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke();}
+}
+function polygon(ctx,points,fill,stroke=ink) {
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke();
+}
+function mapped(ctx) {
+  ctx.scale(1.22,1.13);
+  const random=seeded(92);
+  for(let i=0;i<175;i++) {
+    const x=40+random()*552,y=26+random()*445, radius=5+random()*23;
+    circle(ctx,x,y,radius,'rgba(110,176,180,.033)');
+  }
+  const outline=[[92,208],[102,183],[130,166],[149,132],[182,129],[196,107],[223,99],[244,76],[281,83],[288,109],[311,110],[330,132],[347,124],[362,99],[369,61],[385,77],[399,113],[408,147],[433,183],[452,197],[475,223],[496,248],[501,272],[485,305],[465,332],[449,344],[437,374],[411,372],[393,359],[369,367],[350,353],[333,356],[319,337],[288,338],[268,320],[246,311],[218,323],[189,317],[169,337],[148,346],[128,334],[107,335],[94,312],[96,284],[83,265],[90,231]];
+  polygon(ctx,outline,'#e5c98f');
+  polygon(ctx,[[418,406],[435,400],[448,408],[445,428],[435,444],[423,432]],'#e5c98f');
+  ctx.save();ctx.beginPath();outline.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.clip();
+  for(let i=0;i<320;i++)circle(ctx,84+random()*420,60+random()*320,1+random()*13,'rgba(133,89,46,.032)');
+  line(ctx,[[129,198],[221,170],[298,185],[361,161],[405,181]],'#a18e5d64');
+  line(ctx,[[168,315],[223,279],[301,303],[348,290],[453,317]],'#a18e5d64');
+  ctx.fillStyle='#6f6250';ctx.font='italic 24px Georgia';ctx.fillText('Australia',251,255);ctx.restore();
+  ctx.setLineDash([4,6]);line(ctx,[[409,131],[434,153],[451,177],[476,208],[489,227]],'#45828e',6);ctx.setLineDash([]);
+  circle(ctx,479,221,8,'#a75645','#5e626f');
+  line(ctx,[[485,224],[517,237],[562,262]],ink,1.5);
+  line(ctx,[[98,80],[98,127]],ink,1.3);line(ctx,[[90,96],[98,80],[106,96]],ink,1.3);
+  ctx.font='italic 15px Georgia';ctx.fillStyle=ink;ctx.fillText('N',92,71);
+}
+function micro(ctx,width,height,healthy){
+  const random=seeded(healthy?48:94);
+  const cx=width/2,cy=height/2,r=Math.min(width,height)*.44;
+  circle(ctx,cx,cy,r,'#fcf2dc',navy);ctx.save();ctx.beginPath();ctx.arc(cx,cy,r-2,0,Math.PI*2);ctx.clip();
+  ctx.translate(cx-98,cy-77);ctx.scale(1.97,1.65);
+  const outline=[[0,62],[9,51],[13,26],[20,18],[28,39],[40,51],[48,47],[51,26],[59,20],[67,45],[75,52],[83,49],[90,30],[98,22],[101,47],[110,61],[110,103],[0,103]];
+  polygon(ctx,outline,healthy?'#dba27c':'#f0d9bc','#987359');
+  line(ctx,[[0,78],[16,72],[23,54],[39,70],[52,66],[61,53],[70,70],[83,70],[96,54],[103,68],[110,77]],'#a6805a',2);
+  for(let i=0;i<(healthy?77:11);i++){
+    const x=5+random()*99,y=54+random()*19;
+    circle(ctx,x,y,.65+random()*1.6,healthy?'#9c6e38c9':'#b78c557d');
+  }
+  for(let i=0;i<85;i++)circle(ctx,random()*105,80+random()*34,.45+random(), '#82726247');
+  ctx.restore();
+}
+function vignette(ctx,type,w,h){
+  ctx.save();ctx.scale(w/360,h/230);const random=seeded(55);
+  for(let i=0;i<100;i++)circle(ctx,22+random()*316,27+random()*168,3+random()*14,'#84aeb510');
+  function waves(y) {
+    for(let j=0;j<5;j++)line(ctx,Array.from({length:40},(_,i)=>[20+i*8.1,y+j*8+Math.sin(i*.48+j)*2]),j%2?'#93b8bcaa':'#5696a2aa',1.8);
+  }
+  if(type==='buoy'){
+    waves(135);polygon(ctx,[[53,112],[189,112],[170,140],[67,139]],'#759fac');
+    polygon(ctx,[[101,111],[108,78],[161,78],[172,111]],'#f5e2be');
+    polygon(ctx,[[116,85],[149,85],[154,102],[114,102]],'#88b3bc');
+    line(ctx,[[65,115],[189,115],[225,133]],navy,2);
+    polygon(ctx,[[215,126],[230,117],[240,138],[231,145],[216,141]],'#d49a52');
+    line(ctx,[[232,143],[241,166],[239,177]],ink);
+    for(let i=0;i<6;i++){const x=205+i*20;line(ctx,[[x,203],[x-3,187],[x-14,179],[x-15,170]],coral,3);line(ctx,[[x-3,187],[x+4,180],[x+7,170]],coral,2.5);}
+  } else if(type==='runoff'){
+    polygon(ctx,[[26,137],[66,86],[97,108],[138,63],[205,115],[254,136],[329,144],[329,195],[26,195]],'#c6c795','#71805c');
+    waves(153);polygon(ctx,[[141,89],[163,104],[163,127],[192,143],[220,148],[221,158],[180,155],[150,140],[139,113],[124,104]],'#78a8a7','#628691');
+    for(let i=0;i<15;i++)line(ctx,[[90+i*7,32+random()*29],[84+i*7,49+random()*28]],'#6f93a5ab',1.5);
+    for(let i=0;i<23;i++)circle(ctx,175+random()*104,151+random()*41,1+random()*2,'#a07a438c');
+  } else {
+    polygon(ctx,[[45,186],[45,129],[82,108],[82,131],[119,110],[119,131],[155,112],[155,186]],'#c4b59b','#6e6651');
+    polygon(ctx,[[57,129],[61,70],[75,70],[78,128]],'#bc9270','#6e6651');
+    for(let i=0;i<20;i++)circle(ctx,53+random()*40,40+random()*38,3+random()*10,'#8e9d9c2b');
+    for(const [x,y] of [[235,89],[290,114]]) {
+      line(ctx,[[x,y],[x-3,185]],navy,2.1);circle(ctx,x,y,3.4,navy);
+      for(let i=0;i<3;i++){const a=(-.53+i*2/3)*Math.PI;line(ctx,[[x,y],[x+Math.cos(a)*41,y+Math.sin(a)*41]],ink,2);}
+    }
+    line(ctx,[[29,187],[327,187]],moss,2);
+  }
+  ctx.restore();
+}
+function cropReef(ctx,w,h,specimen) {
+  const left=specimen.startsWith('healthy');const sx=left?44:788,sy=269,sw=left?710:703,sh=specimen.endsWith('-close')?361:554;
+  const fit=w/h, source=sw/sh, cropHeight=fit>source?sw/fit:sh, cropWidth=fit<source?sh*fit:sw;
+  const cy=(sh-cropHeight)*.59,cx=(sw-cropWidth)*.51;
+  ctx.drawImage(reference,sx+cx,sy+cy,cropWidth,cropHeight,0,0,w,h);
+  const fade=26, stops=[[0,'rgba(247,236,212,0)'],[1,'#f9efd9']];
+  for(const side of ['left','right','top','bottom']){
+    const [x,y,dx,dy]=side==='left'?[fade,0,0,0]:side==='right'?[w-fade,0,w,0]:side==='top'?[0,fade,0,0]:[0,h-fade,0,h];
+    const g=ctx.createLinearGradient(x,y,dx,dy);stops.forEach(([at,color])=>g.addColorStop(at,color));ctx.fillStyle=g;
+    if(side==='left'||side==='right')ctx.fillRect(side==='left'?0:w-fade,0,fade,h);
+    else ctx.fillRect(0,side==='top'?0:h-fade,w,fade);
+  }
+}
+function paper(ctx,w,h){
+  const rand=seeded(189);
+  for(let i=0;i<18500;i++){
+    ctx.fillStyle=i%3?'#9578553d':'#fffaf0c4';
+    ctx.fillRect(rand()*w,rand()*h,.5+rand()*2,.36+rand()*.85);
+  }
+}
+function paintPage() {
+  if(!artReady||current<0)return;
+  views[current].querySelectorAll('canvas[data-art]').forEach(canvas=>{
+    if(!canvas.offsetWidth||!canvas.offsetHeight)return;
+    canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d'),key=canvas.dataset.art;
+    if(key.startsWith('healthy')||key.startsWith('bleached')){
+      cropReef(ctx,w,h,key);
+      if(key.endsWith('-close')&&(canvas.closest('.before')||canvas.closest('.during')))paintFauna(ctx,w,h);
+    }
+    else if(key==='texture')paper(ctx,w,h);
+    else if(key==='map'){ctx.scale(w/780,h/565);mapped(ctx);}
+    else if(key.startsWith('micro-'))micro(ctx,w,h,key==='micro-healthy');
+    else vignette(ctx,key,w,h);
+  });
+}
+function queuePaint(){
+  cancelAnimationFrame(scheduledPaint);
+  scheduledPaint=requestAnimationFrame(paintPage);
+}
+function readPageNumber(){
+  const direct=location.hash.match(/^#page-([1-7])$/);
+  return direct?Number(direct[1])-1:0;
+}
+function showPage(index,focus=false){
+  if(index===current)return;
+  const old=current;
+  if(old!==-1){
+    views[old].hidden=true;
+    views[old].querySelector('.field-lens')?.classList.remove('active');
+  }
+  current=index;
+  const view=views[current];
+  view.hidden=false;
+  view.classList.remove('turn-back','turn-forward');
+  if(old!==-1){
+    view.classList.add(current<old?'turn-back':'turn-forward');
+    window.scrollTo(0,0);
+  }
+  previous.disabled=current===0;
+  next.disabled=current===pages.length-1;
+  progress.value='Page '+(current+1)+' of '+pages.length;
+  if(focus)view.focus({preventScroll:true});
+  paintPage();
+}
+function flipTo(index){
+  if(index<0||index>=pages.length||index===current)return;
+  history.pushState(null,'','#page-'+(index+1));
+  showPage(index,true);
+}
+function toggleReveal(button){
+  const target=document.getElementById(button.dataset.reveal);
+  const open=target.hidden;
+  target.hidden=!open;
+  button.setAttribute('aria-expanded',String(open));
+  if(button.dataset.openLabel)button.textContent=open?button.dataset.openLabel:button.dataset.closeLabel;
+  if(button.dataset.cardLabel)button.setAttribute('aria-label',button.textContent+': '+button.dataset.cardLabel);
+  if(target.id==='visit-note')book.querySelector('[data-location-hint]').hidden=open;
+  if(target.id==='coral-comparison')book.querySelector('[data-comparison-hint]').hidden=open;
+  queuePaint();
+}
+function selectAnswer(group,button){
+  group.querySelectorAll('[data-choice]').forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
+  const answers={
+    bleaching:{
+      yes:'Yes. Bleached coral is stressed and can still be alive. It may recover if the water cools soon enough.',
+      no:'It can still be alive. The white color is a sign of stress. If the stress eases, some corals can recover.'
+    },
+    algae:{
+      skeleton:'Look at the dots in the close-ups. The skeleton is still there. The bleached coral has lost much of the algae in its tissue.',
+      algae:'Yes. The coral has lost much of its algae. Those tiny algae supply energy and help give healthy coral its color.',
+      water:'Look at the dots in the close-ups. The coral can still live underwater, but it has lost much of the algae that help feed it.'
+    }
+  };
+  group.nextElementSibling.textContent=answers[group.dataset.quiz][button.dataset.choice];
+}
+book.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.dataset.goto)flipTo(Number(button.dataset.goto)-1);
+  if(button.dataset.reveal)toggleReveal(button);
+  if(button.dataset.choice)selectAnswer(button.closest('[data-quiz]'),button);
+});
+previous.addEventListener('click',()=>flipTo(current-1));
+next.addEventListener('click',()=>flipTo(current+1));
+window.addEventListener('popstate',()=>showPage(readPageNumber(),true));
+window.addEventListener('hashchange',()=>showPage(readPageNumber(),true));
+window.addEventListener('resize',queuePaint);
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+    event.preventDefault();
+    flipTo(current+(event.key==='ArrowRight'?1:-1));
+  }
+});
+inspectReef(book.querySelector('.before'));
+showPage(readPageNumber());
+Promise.all([reference.decode(),fishSprites.decode(),document.fonts.ready]).then(()=>{
+  artReady=true;
+  paintPage();
+  document.documentElement.dataset.ready='yes';
+}).catch(error=>{document.documentElement.dataset.ready='error';console.error(error);});
+</script>
+</html>
